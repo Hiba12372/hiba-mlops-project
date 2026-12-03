@@ -1,0 +1,58 @@
+name: ml-project
+prefect-version: 3.9.6
+
+build: null
+push: null
+
+pull:
+  - prefect.deployments.steps.set_working_directory:
+      directory: /home/hiba/hiba-dogui-4DSI-14-ml_project
+
+deployments:
+  - name: all-pipeline
+    entrypoint: prefect_flows.py:all
+    schedules:
+      - cron: "0 2 * * *"
+        timezone: Africa/Tunis
+    work_pool:
+      name: my-work-pool
+
+  - name: train-model
+    entrypoint: prefect_flows.py:train
+    schedules:
+      - cron: "0 3 * * 1"
+        timezone: Africa/Tunis
+    work_pool:
+      name: my-work-pool
+
+  - name: predict-model
+    entrypoint: prefect_flows.py:predict
+    schedules:
+      - cron: "0 * * * *"
+        timezone: Africa/Tunis
+    work_pool:
+      name: my-work-pool
+  - name: prepare-data
+    entrypoint: prefect_flows.py:prepare
+    work_pool:
+      name: my-work-pool
+
+  - name: evaluate-model
+    entrypoint: prefect_flows.py:evaluate
+    work_pool:
+      name: my-work-pool
+
+  - name: install-dependencies
+    entrypoint: prefect_flows.py:install
+    work_pool:
+      name: my-work-pool
+
+  - name: clean-project
+    entrypoint: prefect_flows.py:clean
+    work_pool:
+      name: my-work-pool
+
+  - name: code-check
+    entrypoint: prefect_flows.py:code
+    work_pool:
+      name: my-work-pool

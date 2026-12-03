@@ -1,0 +1,17 @@
+# Environnement Python
+venv/
+__pycache__/
+*.pyc
+
+# Tests
+.pytest_cache/
+
+# Modèles générés
+model.joblib
+scaler.joblib
+
+# Fichiers sensibles
+.env
+
+# Fichiers système
+.DS_Store
